@@ -99,16 +99,16 @@ local function run_fzf(command, on_select)
 end
 
 function M.grep_project()
-  -- --disabled turns fzf into a pure selector; ripgrep does the filtering
+  -- --disabled turns fzf into a pure selector; bgrep does the filtering
   -- and is re-run on every keystroke via `change:reload`.
-  -- The `[ -n {q} ]` guard avoids running `rg ''` (match-everything) when the
+  -- The `[ -n {q} ]` guard avoids running `bgrep ''` (match-everything) when the
   -- query is empty, and the `{ ...; }` group keeps a `head` SIGPIPE from
   -- clearing the result list. `-- {q}` stops queries starting with `-` from
-  -- being parsed as ripgrep flags.
+  -- being parsed as bgrep flags.
   local command = [[
     true | fzf --ansi --disabled \
       --bind 'start:reload(echo "Type to search...")' \
-      --bind 'change:reload([ -n {q} ] && { rg --column --line-number --no-heading --color=always --smart-case --hidden --max-columns=150 --max-columns-preview --glob "!.git" -- {q} 2>/dev/null | head -n 5000; } || echo)'
+      --bind 'change:reload([ -n {q} ] && { bgrep --column --line-number --no-heading --color=always --smart-case --hidden --max-columns=150 --max-columns-preview --glob "!.git" -- {q} 2>/dev/null | head -n 5000; } || echo)'
   ]]
   run_fzf(command, function(selection)
     -- lazy (.-) matches the first file:line:col, so a colon inside the
@@ -123,7 +123,7 @@ function M.grep_project()
 end
 
 function M.find_files()
-  local command = 'fd --hidden --type f --exclude .git | fzf'
+  local command = 'bfd --hidden --type f --exclude .git | fzf'
   run_fzf(command, function(selection)
     if fn.filereadable(selection) == 1 then
       vim.cmd.edit(fn.fnameescape(selection))

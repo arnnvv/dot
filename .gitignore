@@ -4,3 +4,6 @@
 .config/solana/id.json
 .config/raycast/
 .config/configstore/
+.config/fish/
+.config/browseruse/
+.config/AWSVPNClient/
