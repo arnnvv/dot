@@ -7,6 +7,7 @@ setopt hist_save_no_dups appendhistory hist_find_no_dups inc_append_history hist
 bindkey -e
 bindkey '^[[A' history-search-backward
 bindkey '^[[B' history-search-forward
+#PROMPT='%F{#87CEEB}%~%f '
 PROMPT='%F{#87CEEB}%2~%f '
 path=(
   "/opt/homebrew/sbin"
